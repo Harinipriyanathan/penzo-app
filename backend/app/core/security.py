@@ -8,9 +8,9 @@ import bcrypt
 from app.core.config import settings
 
 
-def hash_password(plain_password: str) -> str:
+def hash_password(plain_password: str, rounds: int = 10) -> str:
     """Hash a password securely with bcrypt."""
-    salt = bcrypt.gensalt(rounds=12)
+    salt = bcrypt.gensalt(rounds=rounds)
     return bcrypt.hashpw(plain_password.encode("utf-8"), salt).decode("utf-8")
 
 
@@ -45,7 +45,7 @@ def generate_recovery_codes(count: int = 8) -> List[Tuple[str, str]]:
         part1 = secrets.token_hex(2).upper()
         part2 = secrets.token_hex(2).upper()
         plain_code = f"{part1}-{part2}"
-        pairs.append((plain_code, hash_password(plain_code)))
+        pairs.append((plain_code, hash_password(plain_code, rounds=8)))
     return pairs
 
 
