@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.vercel.penzo_app.twa",
+      "sha256_cert_fingerprints": [
+        "93:B9:C1:F2:CA:AC:8D:CC:87:5F:7F:B8:F2:20:86:07:1C:E6:54:60:9E:19:1D:4B:D6:C0:19:F3:09:8C:3C:86"
+      ]
+    }
+  }
+]
