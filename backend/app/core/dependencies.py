@@ -50,8 +50,9 @@ def get_current_session(
             detail="Your session has expired. Please sign in again.",
         )
 
-    session.last_used_at = now
-    db.commit()
+    if not session.last_used_at or (now - _as_utc(session.last_used_at)).total_seconds() > 300:
+        session.last_used_at = now
+        db.commit()
     return session
 
 
