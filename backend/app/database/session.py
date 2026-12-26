@@ -1,3 +1,4 @@
+import ssl
 from typing import Generator
 
 from sqlalchemy import create_engine, text
@@ -5,8 +6,13 @@ from sqlalchemy.orm import Session, sessionmaker
 
 from app.core.config import settings
 
+connect_args = {}
+if settings.DB_SSL:
+    connect_args["ssl"] = ssl.create_default_context()
+
 engine = create_engine(
     settings.database_url,
+    connect_args=connect_args,
     pool_pre_ping=True,
     pool_recycle=1800,
     pool_size=10,

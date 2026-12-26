@@ -28,6 +28,7 @@ class Settings(BaseSettings):
     DB_NAME: str = "paynest_db"
     DB_USER: str = "root"
     DB_PASSWORD: str = ""
+    DB_SSL: bool = False
 
     # Security Settings
     SECRET_KEY: str = "dev-only-change-in-env"
