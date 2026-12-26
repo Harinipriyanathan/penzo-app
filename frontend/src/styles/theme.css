@@ -1,0 +1,144 @@
+/* PAYNEST Design System – Dual Aesthetic Themes
+ * 1. Light Theme: Off-Cream + Royal Blue
+ * 2. Dark Theme: Charcoal + Electric Blue + Purple
+ */
+
+:root,
+[data-theme='light'] {
+  --bg-main: #f7f3eb;           /* Warm Off-Cream */
+  --bg-secondary: #efe9dc;      /* Deeper Soft Cream */
+  --bg-surface: #fffdf9;        /* Crisp Cream-White Cards */
+  --bg-sidebar: #fbf8f1;        /* Off-Cream Sidebar */
+  --bg-hover: #eee7d9;
+  --bg-aura: radial-gradient(circle at 8% 0%, rgba(37, 99, 235, 0.08), transparent 40%),
+             radial-gradient(circle at 92% 100%, rgba(59, 130, 246, 0.06), transparent 36%);
+
+  --text-primary: #172033;      /* Deep Navy Charcoal */
+  --text-secondary: #435069;    /* Slate Blue-Grey */
+  --text-muted: #6c7890;        /* Muted Slate */
+  --text-inverse: #ffffff;
+
+  --border-color: #e4dccd;      /* Warm Cream Border */
+  --border-strong: #cfc4b0;
+
+  --color-primary: #2563eb;     /* Royal Blue */
+  --color-primary-hover: #1d4ed8;
+  --color-primary-soft: rgba(37, 99, 235, 0.11);
+  --color-accent: #3b82f6;
+
+  --color-income: #16a34a;
+  --color-income-soft: #e8f8ee;
+  --color-income-bar: #34c38f;
+
+  --color-expense: #d94b4b;
+  --color-expense-soft: #fdeeee;
+  --color-expense-bar: #e76565;
+
+  --color-savings: #c98f06;
+  --color-savings-soft: #fcf6e0;
+  --color-savings-bar: #eab308;
+
+  --color-target: #c84e84;
+  --color-target-soft: #fbeaf2;
+  --color-target-bar: #e272a2;
+
+  --color-info: #2563eb;
+  --color-info-soft: rgba(37, 99, 235, 0.1);
+  --color-warning: #d97706;
+  --color-warning-soft: #fef5e2;
+
+  --sidebar-width: 256px;
+  --sidebar-collapsed-width: 78px;
+  --header-height: 64px;
+  --bottom-nav-height: 68px;
+
+  --radius-sm: 6px;
+  --radius-md: 11px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-full: 9999px;
+
+  --shadow-xs: 0 1px 2px rgba(23, 32, 51, 0.05);
+  --shadow-sm: 0 4px 14px rgba(23, 32, 51, 0.06);
+  --shadow-md: 0 10px 26px rgba(23, 32, 51, 0.09);
+  --shadow-lg: 0 22px 48px rgba(23, 32, 51, 0.14);
+
+  --transition-fast: 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --transition-base: 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --transition-slow: 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-theme='dark'] {
+  --bg-main: #121318;           /* Rich Charcoal */
+  --bg-secondary: #1b1d26;      /* Elevated Charcoal */
+  --bg-surface: #1e202b;        /* Sleek Charcoal Card */
+  --bg-sidebar: #161820;        /* Deep Charcoal Sidebar */
+  --bg-hover: #282b3a;
+  --bg-aura: radial-gradient(circle at 12% 4%, rgba(59, 130, 246, 0.14), transparent 40%),
+             radial-gradient(circle at 88% 12%, rgba(139, 92, 246, 0.16), transparent 42%),
+             radial-gradient(circle at 50% 100%, rgba(124, 58, 237, 0.09), transparent 45%);
+
+  --text-primary: #f4f5fa;
+  --text-secondary: #c5c9d8;
+  --text-muted: #8b91a7;
+  --text-inverse: #121318;
+
+  --border-color: #2d3042;
+  --border-strong: #3f445c;
+
+  --color-primary: #6366f1;     /* Blue-Purple Blend */
+  --color-primary-hover: #8b5cf6; /* Purple Glow Hover */
+  --color-primary-soft: rgba(139, 92, 246, 0.18);
+  --color-accent: #3b82f6;      /* Electric Blue */
+
+  --color-income: #34d399;
+  --color-income-soft: rgba(52, 211, 153, 0.14);
+  --color-income-bar: #34d399;
+
+  --color-expense: #fb7185;
+  --color-expense-soft: rgba(251, 113, 133, 0.14);
+  --color-expense-bar: #fb7185;
+
+  --color-savings: #fbbf24;
+  --color-savings-soft: rgba(251, 191, 36, 0.14);
+  --color-savings-bar: #fbbf24;
+
+  --color-target: #a78bfa;      /* Soft Purple */
+  --color-target-soft: rgba(167, 139, 250, 0.16);
+  --color-target-bar: #a78bfa;
+
+  --color-info: #60a5fa;
+  --color-info-soft: rgba(96, 165, 250, 0.14);
+  --color-warning: #fbbf24;
+  --color-warning-soft: rgba(251, 191, 36, 0.14);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-sm: 0 6px 16px rgba(0, 0, 0, 0.42);
+  --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 22px 52px rgba(0, 0, 0, 0.62);
+}
+
+/* Smooth cross-fade when switching themes */
+body,
+.card,
+.sidebar,
+.app-header,
+.mobile-bottom-nav,
+.form-input,
+.form-select,
+.form-textarea,
+.auth-card,
+.auth-form-panel {
+  transition: background-color 260ms ease, border-color 260ms ease, color 220ms ease, box-shadow 260ms ease;
+}
+
+/* Blue-Purple gradient primary button in dark mode */
+[data-theme='dark'] .btn-primary {
+  background: linear-gradient(135deg, #3b82f6 0%, #7c3aed 100%);
+  border: none;
+}
+
+[data-theme='dark'] .btn-primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+  box-shadow: 0 6px 18px rgba(124, 58, 237, 0.35);
+}

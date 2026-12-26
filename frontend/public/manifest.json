@@ -1,0 +1,18 @@
+{
+  "name": "PENZO – Personal Salary & Finance Management",
+  "short_name": "PENZO",
+  "description": "Manage monthly salary, expenses, personal transactions, loans, EMIs, savings, and tracking.",
+  "start_url": "/dashboard",
+  "display": "standalone",
+  "background_color": "#f7f3eb",
+  "theme_color": "#2563eb",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/penzo-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
